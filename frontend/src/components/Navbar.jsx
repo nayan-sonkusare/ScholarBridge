@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GraduationCap, LogOut } from 'lucide-react';
+import { GraduationCap, LogOut, Heart } from 'lucide-react';
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -16,13 +16,11 @@ export default function Navbar() {
     <nav className="bg-white shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 text-indigo-600 font-bold text-xl">
             <GraduationCap className="h-7 w-7" />
             <span>ScholarBridge</span>
           </Link>
 
-          {/* Navigation Dynamic Links */}
           <div className="flex items-center space-x-6">
             <Link to="/" className="text-gray-600 hover:text-indigo-600 transition">Home</Link>
             
@@ -35,9 +33,30 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                {role === 'student' && <Link to="/student/dashboard" className="text-gray-600 hover:text-indigo-600">Dashboard</Link>}
-                {role === 'organization' && <Link to="/org/dashboard" className="text-gray-600 hover:text-indigo-600">Org Panel</Link>}
-                {role === 'admin' && <Link to="/admin/dashboard" className="text-gray-600 hover:text-indigo-600">Admin Panel</Link>}
+                {role === 'student' && (
+                  <>
+                    <Link to="/student/dashboard" className="text-gray-600 hover:text-indigo-600 transition">
+                      Dashboard
+                    </Link>
+                    {/* Fixed Dedicated Route Link */}
+                    <Link to="/student/saved" className="flex items-center space-x-1 text-gray-600 hover:text-indigo-600 transition">
+                      <Heart className="h-4 w-4 text-red-500 fill-red-500" />
+                      <span>Saved</span>
+                    </Link>
+                  </>
+                )}
+                
+                {role === 'organization' && (
+                  <Link to="/org/dashboard" className="text-gray-600 hover:text-indigo-600 transition">
+                    Org Panel
+                  </Link>
+                )}
+                
+                {role === 'admin' && (
+                  <Link to="/admin/dashboard" className="text-gray-600 hover:text-indigo-600 transition">
+                    Admin Panel
+                  </Link>
+                )}
                 
                 <button 
                   onClick={handleLogout} 
